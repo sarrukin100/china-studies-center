@@ -454,3 +454,121 @@ select {
     line-height: 1.6;
 }
 
+/* ========================================
+   13 — ตั้งค่าการแสดงผลบุคลากร
+   ======================================== */
+
+:root {
+
+    --person-image-width: 150px;  /* ความกว้างรูป */
+    --person-image-height: 200px; /* ความสูงรูป */
+    --person-gap: 24px;           /* ระยะห่างรูปกับข้อความ */
+    --person-spacing: 20px;       /* ระยะห่างระหว่างบุคลากร */
+    --person-padding: 24px;       /* ระยะขอบภายใน */
+}
+
+
+/* บุคลากรหนึ่งคนต่อหนึ่งแถว */
+
+body[data-page="team"] .grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--person-spacing);
+}
+
+
+/* การ์ดบุคลากร */
+
+.person-card {
+    display: flow-root;
+    width: 100%;
+    padding: var(--person-padding);
+}
+
+
+/* รูปบุคลากรอยู่ด้านซ้าย */
+
+.person-card .media-image {
+    float: left;
+    width: var(--person-image-width);
+    margin: 0 var(--person-gap) 12px 0;
+}
+
+.person-card .media-image img {
+    width: 100%;
+    max-height: var(--person-image-height);
+    object-fit: contain;
+}
+
+
+/* ชื่อบุคลากร */
+
+.person-card h3 {
+    font-size: 22px;
+}
+
+.person-card h3 a {
+    text-decoration: none;
+}
+
+.person-card h3 a:hover {
+    text-decoration: underline;
+}
+
+
+/* ซ่อนประวัติฉบับเต็มในหน้ารวม */
+
+.person-summary .rich {
+    display: none;
+}
+
+.person-summary .related-records {
+    display: none;
+}
+
+
+/* ลิงก์เข้าสู่ประวัติ */
+
+.person-profile-link {
+    display: inline-block;
+    margin-top: 12px;
+    font-weight: 600;
+}
+
+
+/* รายการผลงานแบบกดเปิด */
+
+.person-works {
+    clear: both;
+    margin-top: 24px;
+    padding: 16px;
+    background: var(--paper);
+    border-left: 3px solid var(--gold);
+}
+
+.person-works summary {
+    cursor: pointer;
+    color: var(--red);
+    font-weight: 700;
+}
+
+.person-works li {
+    margin-bottom: 12px;
+    line-height: 1.6;
+}
+
+
+/* โทรศัพท์มือถือ */
+
+@media (max-width: 600px) {
+
+    .person-card .media-image {
+        float: none;
+        margin: 0 auto 16px;
+    }
+
+    .person-card {
+        padding: 16px;
+    }
+}
+
+
