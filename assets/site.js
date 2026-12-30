@@ -793,3 +793,201 @@ if (page === 'publications') {
     });
 }
 
+/* ========================================
+   12 — ระบบเชื่อมโยงฐานข้อมูลวิชาการ
+   V0.8
+   ======================================== */
+
+const DATABASE = Promise.all([
+    load('team'),
+    load('publications'),
+    load('knowledge')
+]).then(([team, publications, knowledge]) => ({
+    team,
+    publications,
+    knowledge
+}));
+
+// สร้างลิงก์เชื่อมโยงข้อมูล
+function recordLink(file, record) {
+    const a = el('a', record.title);
+    a.href = file + '.html?id=' +
+        encodeURIComponent(record.id);
+    return a;
+}
+
+// เก็บระบบสร้างการ์ดเดิม
+const originalCard = card;
+
+// เพิ่มความสามารถให้การ์ด
+card = function(d) {
+
+    const c = originalCard(d);
+
+    if (d.id) {
+        c.id = String(d.id);
+    }
+
+    DATABASE.then(db => {
+
+        const info = el('div', '', 'academic-info');
+
+        // รายชื่อผู้เขียน
+        if (Array.isArray(d.authors) && d.authors.length) {
+
+            const p = el('p');
+            p.append(el('strong', 'ผู้เขียน: '));
+
+            d.authors.forEach((author, i) => {
+
+                if (i > 0) p.append(', ');
+
+                const person = db.team.find(
+                    t => String(t.id) === String(author)
+                );
+
+                if (person) {
+                    p.append(recordLink('team', person));
+                } else {
+                    p.append(String(author));
+                }
+            });
+
+            info.append(p);
+        }
+
+        // วารสารต้นทาง
+        if (d.publication_id) {
+
+            const publication = db.publications.find(
+                p => String(p.id) ===
+                     String(d.publication_id)
+            );
+
+            if (publication) {
+
+                const p = el('p');
+
+                p.append(
+                    el('strong', 'เผยแพร่ใน: '),
+                    recordLink('publications', publication)
+                );
+
+                info.append(p);
+            }
+        }
+
+        // เลขหน้า
+        if (d.pages) {
+            info.append(el('p', 'หน้า: ' + d.pages));
+        }
+
+        // แสดงข้อมูลใต้ชื่อเรื่อง
+        const heading = c.querySelector('h3');
+
+        if (heading && info.childNodes.length) {
+            heading.after(info);
+        }
+
+        // ผลงานของบุคลากร
+        if (page === 'team' && d.id) {
+
+            const works = db.knowledge.filter(
+                a => Array.isArray(a.authors) &&
+                a.authors.some(
+                    id => String(id) === String(d.id)
+                )
+            );
+
+            appendRelated(
+                c,
+                'ผลงานเผยแพร่',
+                works,
+                'knowledge'
+            );
+        }
+
+        // สารบัญบทความในวารสาร
+        if (page === 'publications' && d.id) {
+
+            const articles = db.knowledge.filter(
+                a => String(a.publication_id) ===
+                     String(d.id)
+            );
+
+            appendRelated(
+                c,
+                'สารบัญบทความ',
+                articles,
+                'knowledge'
+            );
+        }
+
+    }).catch(error => {
+        console.warn('โหลดข้อมูลเชื่อมโยงไม่สำเร็จ', error);
+    });
+
+    return c;
+};
+
+// แสดงรายการผลงานที่เกี่ยวข้อง
+function appendRelated(container, title, records, file) {
+
+    if (!records.length) return;
+
+    const section = el('section', '', 'related-records');
+
+    section.append(el('h4', title));
+
+    const list = el('ul');
+
+    records.forEach(record => {
+
+        const li = el('li');
+
+        li.append(recordLink(file, record));
+
+        if (record.pages) {
+            li.append(' — หน้า ' + record.pages);
+        }
+
+        list.append(li);
+    });
+
+    section.append(list);
+    container.append(section);
+}
+
+// เปิดข้อมูลเฉพาะรายการจาก URL
+const originalRenderList = renderList;
+
+renderList = function(data) {
+
+    const id = new URLSearchParams(
+        location.search
+    ).get('id');
+
+    if (id) {
+
+        const record = data.find(
+            d => String(d.id) === id
+        );
+
+        if (record) {
+
+            const back = el('a', '← กลับไปยังรายการทั้งหมด');
+            back.href = page + '.html';
+
+            app.append(back, card(record));
+
+        } else {
+            app.append(el('p', 'ไม่พบข้อมูลรายการนี้'));
+        }
+
+        return;
+    }
+
+    originalRenderList(data);
+};
+
+
