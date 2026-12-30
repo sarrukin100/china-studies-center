@@ -1,6 +1,6 @@
 [
   {
-    "id": "ART001",
+    "id": "knowlegde001",
     "title": "จากเยาวราชสู่ Digital Chinatown: คนจีนรุ่นใหม่กับระบบนิเวศเศรษฐกิจคู่ขนานในไทย",
     "category": "เศรษฐกิจและสังคมจีน",
     "authors": ["PER002"],
@@ -11,6 +11,20 @@
       "Digital Chinatown"
     ],
     "description": "บทคัดย่อของบทความ",
-    "url": "assets/files/articles/ART001.pdf"
-  }
+    "url": "assets/files/publications/kulnaree/kulnaree-cscjournal-001.pdf"
+  },
+    {
+    "id": "knowlegde002",
+    "title": "มุมมองทางภาษาและวัฒนธรรมจีนจากภาพยนตร์จดหมายรักถึงอาม่า",
+    "category": "ภาษาและวัฒนธรรมจีน",
+    "authors": ["PER003"],
+    "publication_id": "cscjournal001",
+    "pages": "25-28",
+    "keywords": [
+      "ภาษาจีนแต้จิ๋ว",
+      "จดหมายรักถึงอาม่า"
+    ],
+    "description": "บทคัดย่อของบทความ",
+    "url": "assets/files/publications/kulnaree/kulnaree-cscjournal-001.pdf"
+  },
 ]
