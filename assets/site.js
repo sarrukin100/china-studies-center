@@ -990,4 +990,115 @@ renderList = function(data) {
     originalRenderList(data);
 };
 
+/* ========================================
+   13 — ระบบแสดงผลบุคลากร V0.9
+   ======================================== */
+
+// ตรวจสอบว่าอยู่ในหน้าประวัติรายบุคคลหรือไม่
+const selectedPerson = new URLSearchParams(
+    location.search
+).get('id');
+
+// เก็บระบบการ์ดเดิม
+const previousPersonCard = card;
+
+card = function(d) {
+
+    const c = previousPersonCard(d);
+
+    // ไม่กระทบหน้าอื่น
+    if (page !== 'team') return c;
+
+    c.classList.add('person-card');
+
+    // หน้ารวมบุคลากร
+    if (!selectedPerson) {
+
+        c.classList.add('person-summary');
+
+        const heading = c.querySelector('h3');
+
+        if (heading && d.id) {
+
+            heading.replaceChildren(
+                recordLink('team', d)
+            );
+        }
+
+        if (d.id) {
+
+            const link = el(
+                'a',
+                'ดูประวัติและผลงาน →',
+                'person-profile-link'
+            );
+
+            link.href = 'team.html?id=' +
+                encodeURIComponent(d.id);
+
+            c.append(link);
+        }
+
+    } else {
+
+        // หน้าประวัติรายบุคคล
+        c.classList.add('person-detail');
+    }
+
+    return c;
+};
+
+
+// ปรับระบบรายการผลงาน
+const previousRelated = appendRelated;
+
+appendRelated = function(
+    container, title, records, file
+) {
+
+    // หน้าอื่นใช้ระบบเดิม
+    if (page !== 'team') {
+
+        return previousRelated(
+            container, title, records, file
+        );
+    }
+
+    // ไม่แสดงผลงานในหน้ารวมบุคลากร
+    if (!selectedPerson) return;
+
+    if (!records.length) return;
+
+    // ซ่อนรายการผลงานจนกว่าจะกดเปิด
+    const details = el(
+        'details', '', 'person-works'
+    );
+
+    const summary = el(
+        'summary',
+        'ดูรายการผลงานเผยแพร่ (' +
+        records.length + ' รายการ)'
+    );
+
+    details.append(summary);
+
+    const list = el('ol');
+
+    records.forEach(record => {
+
+        const li = el('li');
+
+        li.append(
+            recordLink(file, record)
+        );
+
+        list.append(li);
+    });
+
+    details.append(list);
+
+    container.append(details);
+};
+
+
 
