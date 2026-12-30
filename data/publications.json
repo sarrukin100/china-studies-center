@@ -1,10 +1,10 @@
 [
   {
-    "id": "p001",
-    "title": "ผลงานวิชาการตัวอย่าง",
-    "category": "บทความ",
-    "description": "ชื่อผู้แต่งและรายละเอียดการเผยแพร่",
-    "date": "",
-    "url": ""
+    "id": "cscjournal001",
+    "title": "วารสารข่าวจีนศึกษา",
+    "category": "วารสารข่าวจีนศึกษา",
+    "description": "วารสารข่าวจีนศึกษา ปีที่ 27 ฉบับที่ 3",
+    "date": "2026-09-30",
+    "url": "assets/files/publications/cscjournal001.pdf"
   }
 ]
