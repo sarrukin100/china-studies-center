@@ -1,0 +1,16 @@
+[
+  {
+    "id": "d001",
+    "title": "เอกสารแนะนำศูนย์จีนศึกษา",
+    "category": "เอกสารทั่วไป",
+    "description": "เอกสารแนะนำประวัติและการดำเนินงานของศูนย์จีนศึกษา",
+    "url": "assets/files/introduction.pdf"
+  },
+  {
+    "id": "d002",
+    "title": "รายงานประจำปี",
+    "category": "รายงาน",
+    "description": "รายงานผลการดำเนินงานประจำปี",
+    "url": "assets/files/annual-report.pdf"
+  }
+]
