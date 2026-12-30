@@ -1,1 +1,11 @@
-Upload all HTML files and the assets folder to the repository root. Enable GitHub Pages from main / root. Demo content only.
+เว็บไซต์ทดลอง V0.3
+อัปโหลดทุกไฟล์และโฟลเดอร์ที่อยู่ใน ZIP ไปยัง root ของ GitHub Pages
+ชื่อ assets และ data ต้องตรงทุกตัว รวมถึงนามสกุลไฟล์
+เพิ่มข้อมูล: เปิด data/team.json หรือไฟล์หมวดที่ต้องการใน GitHub แล้วกด Edit
+คัดลอก object {...} เดิม เพิ่มเครื่องหมาย comma ระหว่าง object (ห้ามมี comma หลังรายการสุดท้าย)
+title คือชื่อ, description คือรายละเอียด, category คือหมวด, date ใช้ YYYY-MM-DD, image คือ URL หรือ path รูป, url คือลิงก์อ่านต่อ
+ช่องที่ไม่ใช้ปล่อยเป็น "" ได้; id ควรไม่ซ้ำกัน
+ข่าวหน้าแรกดึงจาก news.json อัตโนมัติ
+รูปสามารถเก็บใน assets/images/ แล้วระบุ assets/images/ชื่อไฟล์.jpg
+เปิดผ่าน GitHub Pages หรือ local HTTP server เท่านั้น เพราะ fetch JSON อาจไม่ทำงานเมื่อเปิดไฟล์โดยตรง
+ข้อมูลทั้งหมดเป็นตัวอย่าง ไม่ใช่ข้อมูลทางการ
