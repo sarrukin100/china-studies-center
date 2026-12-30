@@ -412,3 +412,45 @@ select {
         padding: 32px 0;
     }
 }
+
+/* ========================================
+   12 — ข้อมูลวิชาการและผลงานที่เกี่ยวข้อง
+   ======================================== */
+
+.academic-info {
+    font-size: 15px;
+    color: var(--ink);
+    margin: 12px 0 18px;
+}
+
+.academic-info p {
+    margin: 4px 0;
+    text-indent: 0;
+    line-height: 1.6;
+}
+
+.academic-info a {
+    color: var(--red);
+    text-decoration: underline;
+}
+
+.related-records {
+    border-top: 1px solid #ddd;
+    margin-top: 24px;
+    padding-top: 16px;
+}
+
+.related-records h4 {
+    color: var(--red);
+    margin: 0 0 12px;
+}
+
+.related-records ul {
+    padding-left: 24px;
+}
+
+.related-records li {
+    margin-bottom: 8px;
+    line-height: 1.6;
+}
+
