@@ -736,3 +736,60 @@ async function renderHome() {
     }
 
 })();
+
+/* ========================================
+   11 — อัปเดตเมนูเว็บไซต์ V0.7
+   ======================================== */
+
+// ตั้งชื่อเมนู
+labels.publications = 'ผลงานเผยแพร่';
+labels.downloads = 'ดาวน์โหลด';
+
+// ปรับลำดับเมนูในส่วนสำรวจเว็บไซต์
+delete labels.contact;
+labels.contact = 'ติดต่อเรา';
+
+// เปลี่ยนชื่อเมนูเดิม
+document.querySelectorAll('nav a').forEach(a => {
+    if (a.getAttribute('href') === 'publications.html') {
+        a.textContent = 'ผลงานเผยแพร่';
+    }
+});
+
+// เพิ่มเมนูดาวน์โหลดก่อนติดต่อเรา
+document.querySelectorAll('nav').forEach(nav => {
+
+    if (nav.querySelector('a[href="downloads.html"]')) {
+        return;
+    }
+
+    const link = el('a', 'ดาวน์โหลด');
+    link.href = 'downloads.html';
+
+    if (page === 'downloads') {
+        link.setAttribute('aria-current', 'page');
+    }
+
+    const contact = nav.querySelector(
+        'a[href="contact.html"]'
+    );
+
+    nav.insertBefore(link, contact);
+});
+
+// เปลี่ยนชื่อหัวข้อหน้าผลงานเผยแพร่
+if (page === 'publications') {
+
+    document.title = document.title.replaceAll(
+        'ผลงานวิชาการ',
+        'ผลงานเผยแพร่'
+    );
+
+    document.querySelectorAll('h1, h2').forEach(h => {
+        h.textContent = h.textContent.replaceAll(
+            'ผลงานวิชาการ',
+            'ผลงานเผยแพร่'
+        );
+    });
+}
+
